@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>明石高専 学食メニュー 管理画面</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="sub-hero">
+    <div class="container">
+      <p class="badge">Admin</p>
+      <h1>学食メニュー更新画面</h1>
+      <p class="lead">値段・カロリー・表示状態・初期人気度を更新できます。</p>
+      <a class="link-button" href="./index.html">利用者画面へ戻る</a>
+    </div>
+  </header>
+
+  <main class="container section-stack">
+    <section class="panel">
+      <h2>既存メニュー編集</h2>
+      <div id="adminTableWrap" class="admin-table-wrap"></div>
+      <div class="admin-actions">
+        <button id="saveAdminChanges" class="primary">変更を保存</button>
+        <button id="resetSample" class="danger">サンプルに戻す</button>
+      </div>
+      <p id="adminMessage" class="form-message" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <h2>新規メニュー追加</h2>
+      <form id="addMenuForm" class="review-form">
+        <label>メニュー名<input id="newName" required /></label>
+        <label>カテゴリ<input id="newCategory" placeholder="定食 / 麺 / カレー" required /></label>
+        <label>値段（円）<input id="newPrice" type="number" min="1" required /></label>
+        <label>カロリー（kcal）<input id="newCalories" type="number" min="1" required /></label>
+        <label>初期人気度（0以上）<input id="newPopularity" type="number" min="0" value="0" required /></label>
+        <label>
+          販売中
+          <select id="newAvailable">
+            <option value="true">はい</option>
+            <option value="false">いいえ</option>
+          </select>
+        </label>
+        <button type="submit" class="primary">追加する</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="./data.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>

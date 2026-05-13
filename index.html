@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>明石高専 学食メニュー</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__grain"></div>
+    <div class="hero__content container">
+      <p class="badge">Akashi Kosen Cafeteria</p>
+      <h1>明石高専 学食ナビ</h1>
+      <p class="lead">
+        人気順・安い順・カロリー効率順・高評価順で、今食べるべき一皿をすぐ見つける。
+      </p>
+      <div class="hero__links">
+        <a class="link-button" href="./admin.html">管理者更新画面</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section-stack">
+    <section class="panel">
+      <h2>ランキング</h2>
+      <div id="tabButtons" class="tabs" aria-label="ランキング切り替え">
+        <button class="tab is-active" data-sort="popular">人気順</button>
+        <button class="tab" data-sort="cheap">安い順</button>
+        <button class="tab" data-sort="calorieEfficiency">高カロリー効率順</button>
+        <button class="tab" data-sort="highRated">高評価順</button>
+      </div>
+      <p id="sortDescription" class="sort-description"></p>
+      <div id="menuGrid" class="menu-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>メニューを評価する</h2>
+      <form id="reviewForm" class="review-form">
+        <label>
+          メニュー
+          <select id="menuSelect" required></select>
+        </label>
+
+        <label>
+          評価
+          <select id="rating" required>
+            <option value="5">5: 最高</option>
+            <option value="4">4: 良い</option>
+            <option value="3" selected>3: ふつう</option>
+            <option value="2">2: いまいち</option>
+            <option value="1">1: 残念</option>
+          </select>
+        </label>
+
+        <fieldset>
+          <legend>低評価理由タグ（評価1-2の時に選択）</legend>
+          <div class="tag-grid" id="lowTagContainer"></div>
+        </fieldset>
+
+        <button type="submit" class="primary">評価を送信</button>
+      </form>
+      <p id="formMessage" class="form-message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
